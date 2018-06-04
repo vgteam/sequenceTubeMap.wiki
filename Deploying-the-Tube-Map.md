@@ -1,3 +1,5 @@
+By @tanessav
+
 ## Frontend
 If you want to deploy changes you've made to the frontend, you need to update the "gh-pages" branch of the repository. The frontend is hosted via Github pages and the changes are live. 
 
