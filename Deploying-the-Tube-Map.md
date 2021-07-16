@@ -5,7 +5,7 @@ If you want to deploy changes you've made to the frontend, you need to update th
 
 * Switch to the `sequenceTubeMap/frontend/` folder
 * Create a local configuration setting BACKEND_URL to the Azure server:
-`echo '{"BACKEND_URL": "https://api.wbeyer.com"}' > config.json`
+`echo '{"BACKEND_URL": "https://api.tubemap.graphs.vg"}' > config.json`
 * Run `node_modules/gulp/bin/gulp.js` to build the frontend into the `sequenceTubeMap/frontend/dist` directory
 * Create a new directory outside of the `sequenceTubeMap` directory. For example, you can name the directory `newfrontend`
 * Switch to the `sequenceTubeMap/frontend/dist` folder
