@@ -27,5 +27,5 @@ If you lose access to the backend server, you can use another instance to add a 
 8. Make a moutpoint for the tube map server volume: `sudo mkdir /mnt/volume`
 9. Mount the first partition: `sudo mount /dev/xvdf1 /mnt/volume`
 10. Make any changes you need to to the filesystem under `/mnt/volume`. You may want to edit `/mnt/volume/home/ubuntu/.ssh/authorized_keys`, or `chroot` in and add a user.
-11. Shut down your new instance and move the volume back.
+11. Shut down your new instance and move the volume back. When reattaching it you need to attach it as `/dev/sda1`.
 12. Delete your new instance and start the tube map instance again.
