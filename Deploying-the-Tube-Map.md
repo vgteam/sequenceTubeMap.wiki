@@ -20,7 +20,7 @@ You may also need to update `vg`:
 * Go to [the vg releases page](https://github.com/vgteam/vg/releases) and copy the link for the latest Linux static binary, like `https://github.com/vgteam/vg/releases/download/v1.33.0/vg`.
 * Run something like `wget https://github.com/vgteam/vg/releases/download/v1.33.0/vg -O vg-v1.33.0`
 * Mark it executable: `chmod +x vg-v1.33.0`
-* Replace the `vg` symlink: `ln -s vg-v1.33.0 vg`
+* Replace the `vg` symlink: ` rm vg ; ln -s vg-v1.33.0 vg`
 
 
 ### Regaining access
