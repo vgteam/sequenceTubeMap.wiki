@@ -12,3 +12,20 @@ To deploy changes on the backend, you'll need an account on the AWS server where
 * Run `git checkout origin/master`
 * In order to run pm2 commands to restart the server, change $HOME to /home/wolfgang like this: `env HOME=/home/wolfgang pm2 list`
 * Restart the backend server with the command: `pm2 restart all`
+
+### Regaining access
+
+If you lose access to the backend server, you can use another instance to add a new authorized ssh key, or otherwise examine the filesystem:
+
+1. Stop the backend instance.
+2. Create a new tiny AWS instance in us-east-2c, where the backend instance and its volume live.
+3. Stop the new instance as well.
+4. Detach the volume from the tube map instance.
+5. Attach the volume to the new instance. Here we'll attach it as `/dev/sdf`, aka `/dev/xvdf` from Linux.
+6. Start the new instance.
+7. SSH to it.
+8. Make a moutpoint for the tube map server volume: `sudo mkdir /mnt/volume`
+9. Mount the first partition: `sudo mount /dev/xvdf1 /mnt/volume`
+10. Make any changes you need to to the filesystem under `/mnt/volume`. You may want to edit `/mnt/volume/home/ubuntu/.ssh/authorized_keys`, or `chroot` in and add a user.
+11. Shut down your new instance and move the volume back.
+12. Delete your new instance and start the tube map instance again.
