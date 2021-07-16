@@ -10,7 +10,7 @@ To deploy changes on the backend, you'll need an account on the AWS server where
 * Login to the server with your ssh key
 * Run `git fetch` from the sequence tube map origin/master repo to update the server with your changes
 * Run `git checkout origin/master`
-* In order to run pm2 commands to restart the server, change $HOME to /home/wolfgang like this: `env HOME=/home/wolfgang pm2 list`
+* In order to run pm2 commands to restart the server, make sure you are the `ubuntu` user, or `export HOME=/home/ubuntu`. Then try e.g. `pm2 list`
 * Restart the backend server with the command: `pm2 restart all`
 
 ### Regaining access
