@@ -7,11 +7,21 @@ This is accomplished by following the procedure in [the deploy.md file in the re
 
 ## Backend
 To deploy changes on the backend, you'll need an account on the AWS server where the backend is hosted on. Any changes must be updated and copied on to the server. The folder group owner must also add your account to the group so that you can run pm2 commands. 
-* Login to the server with your ssh key
+* Login to the server with your ssh key, either as `ubuntu@api.tubemap.graphs.vg` or `<yourusername>@api.tubemap.graphs.vg`.
+* Go to `/home/ubuntu/tubemaps/sequenceTubeMap`.
 * Run `git fetch` from the sequence tube map origin/master repo to update the server with your changes
 * Run `git checkout origin/master`
 * In order to run pm2 commands to restart the server, make sure you are the `ubuntu` user, or `export HOME=/home/ubuntu`. Then try e.g. `pm2 list`
 * Restart the backend server with the command: `pm2 restart all`
+
+You may also need to update `vg`:
+
+* Go to `/home/ubuntu/tubemaps/vg`
+* Go to [the vg releases page](https://github.com/vgteam/vg/releases) and copy the link for the latest Linux static binary, like `https://github.com/vgteam/vg/releases/download/v1.33.0/vg`.
+* Run something like `wget https://github.com/vgteam/vg/releases/download/v1.33.0/vg -O vg-v1.33.0`
+* Mark it executable: `chmod +x vg-v1.33.0`
+* Replace the `vg` symlink: `ln -s vg-v1.33.0 vg`
+
 
 ### Regaining access
 
