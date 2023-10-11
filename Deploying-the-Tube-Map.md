@@ -20,6 +20,7 @@ To deploy changes on the backend, you'll need an account on the AWS server where
         * `nvm install` and `nvm use` to get the new Node version
         * `npm install -g pm2` in it
         * `pm2 update` to reload pm2 state
+        * Run `pm2 startup` and follow its instructions to register pm2 to start at boot.
 * Update the Node modules with `npm ci`
 * Restart the backend server with the command: `pm2 restart all`
     * If the server command line changes, you may need to recreate the process with `pm2 del server` and `pm2 start --name server npm -- run serve`
