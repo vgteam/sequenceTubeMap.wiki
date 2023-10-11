@@ -11,7 +11,16 @@ To deploy changes on the backend, you'll need an account on the AWS server where
 * Go to `/home/ubuntu/tubemaps/sequenceTubeMap`.
 * Run `git fetch` from the sequence tube map origin/master repo to update the server with your changes
 * Run `git checkout origin/master`
-* In order to run pm2 commands to restart the server, make sure you are the `ubuntu` user, or `export HOME=/home/ubuntu`. Then try e.g. `pm2 list`
+* In order to run pm2 commands to restart the server, make sure you are the `ubuntu` user, or `export HOME=/home/ubuntu`.
+* Enter the right Node environment: `nvm use`
+    * If the Node version has changed:
+        * `nvm use <version>` the old version
+        * Save the process list with `pm2 save`
+        * Uninstall `pm2`
+        * `nvm install` and `nvm use` to get the new Node version
+        * `npm install -g pm2` in it
+        * `pm2 update` to reload pm2 state
+* Update the Node modules with `npm ci`
 * Restart the backend server with the command: `pm2 restart all`
 
 You may also need to update `vg`:
