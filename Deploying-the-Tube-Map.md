@@ -9,7 +9,7 @@ This is accomplished by following the procedure in [the deploy.md file in the re
 To deploy changes on the backend, you'll need an account on the AWS server where the backend is hosted on. Any changes must be updated and copied on to the server. The folder group owner must also add your account to the group so that you can run pm2 commands. 
 * Login to the server with your ssh key, either as `ubuntu@api.tubemap.graphs.vg` or `<yourusername>@api.tubemap.graphs.vg`.
 * Go to `/home/ubuntu/tubemaps/sequenceTubeMap`.
-* Run `git fetch` from the sequence tube map origin/master repo to update the server with your changes
+* Run `git fetch` to pull down changes from the sequence tube map main repo
 * Run `git checkout origin/master`
 * In order to run pm2 commands to restart the server, make sure you are the `ubuntu` user, or `export HOME=/home/ubuntu`.
 * Enter the right Node environment: `nvm use`
